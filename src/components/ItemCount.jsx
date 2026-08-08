@@ -2,7 +2,7 @@
 import React,{useState} from 'react'
 //REGLA 1: HOOKS SIEMPRE DENTRO DEL COMPONENTE
 // const [count, setCount]= useState(1)
-const ItemCount = ({initial, stock}) => {
+const ItemCount = ({initial, stock, onAdd}) => {
     // let num = 99
     //REGLA 2: DENTRO DE IFS Y LOOPS
     // if(pepe){
@@ -28,6 +28,10 @@ const ItemCount = ({initial, stock}) => {
             setCount(count - 1)
         }
     }
+
+    const comprar = ()=> {
+        onAdd(count)
+    }
  
 
 console.log('ItemCount')
@@ -36,7 +40,7 @@ console.log('ItemCount')
         <button className='btn btn-danger' onClick={restar} disabled={count === 0}>-</button>
         <span className='btn'>{count}</span>
         <button className='btn btn-success' onClick={sumar} disabled={count === stock}>+</button>
-        <button className='btn btn-primary' onClick={finalizarCompra} disabled={count === 0 || stock === 0}>Comprar</button>
+        <button className='btn btn-primary'  disabled={count === 0 || stock === 0} onClick={comprar}>Comprar</button>
     </div>
   )
 }

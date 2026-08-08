@@ -7,6 +7,7 @@ import CartWidgetRI from './CartWidgetRI';
 import { NavLink } from 'react-router-dom';
 
 function NavbarRB() {
+  console.log('soyNav')
   return (
     <Navbar expand="lg" className="bg-body-tertiary">
       <Container>
@@ -27,7 +28,7 @@ function NavbarRB() {
               <NavDropdown.Item as={NavLink} to='/category/ofertas'>Ofertas</NavDropdown.Item>
             </NavDropdown>
           </Nav>
-          <CartWidgetRI/>
+       <NavLink to='/cart'><CartWidgetRI /></NavLink>   
         </Navbar.Collapse>
       </Container>
     </Navbar>
