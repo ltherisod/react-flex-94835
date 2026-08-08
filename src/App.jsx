@@ -1,21 +1,23 @@
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
-import ItemCount from './components/ItemCount'
 import ItemListContainer from './components/ItemListContainer'
-import Navbar from "./components/Navbar"
 import NavbarRB from './components/NavbarRB';
-import ApiContainer from './examples/ApiContainer';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import ItemDetailContainer from './components/ItemDetailContainer';
+import Error from './components/Error';
 
 function App() {
 
   return (
-  <>
-
+  <BrowserRouter>
     <NavbarRB/>
-    <ApiContainer/>
-    <ItemListContainer greeting='Bienvenidos a React 🥳' />
-    <ItemCount initial={1} stock={15}/>
-  </>
+    <Routes>
+        <Route path='/' element={  <ItemListContainer greeting="Bienvenidos a mi App!"/>}/>
+        <Route path='/category/:type' element={  <ItemListContainer greeting="Categoría: "/>}/>
+        <Route path='/item/:id' element={ <ItemDetailContainer/> }/>
+        <Route path='*' element={<Error/>}/>
+    </Routes>
+    </BrowserRouter>
   )
 }
 

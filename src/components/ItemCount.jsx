@@ -32,10 +32,11 @@ const ItemCount = ({initial, stock}) => {
 
 console.log('ItemCount')
   return (
-    <div>
-        <button onClick={restar} disabled={count === 0} className='btn btn-danger'>-</button>
+  <div>
+        <button className='btn btn-danger' onClick={restar} disabled={count === 0}>-</button>
         <span className='btn'>{count}</span>
-        <button onClick={sumar} className='btn btn-success'>+</button>
+        <button className='btn btn-success' onClick={sumar} disabled={count === stock}>+</button>
+        <button className='btn btn-primary' onClick={finalizarCompra} disabled={count === 0 || stock === 0}>Comprar</button>
     </div>
   )
 }
