@@ -36,12 +36,18 @@ const ItemCount = ({initial, stock, onAdd}) => {
 
 console.log('ItemCount')
   return (
-  <div>
+  <>
+  {
+    stock > 0 
+    ? <div>
         <button className='btn btn-danger' onClick={restar} disabled={count === 0}>-</button>
         <span className='btn'>{count}</span>
         <button className='btn btn-success' onClick={sumar} disabled={count === stock}>+</button>
         <button className='btn btn-primary'  disabled={count === 0 || stock === 0} onClick={comprar}>Comprar</button>
     </div>
+    : <p>Lo sentimos no hay stock disponible 🫠</p>
+  }
+  </>
   )
 }
 

@@ -10,7 +10,7 @@ const [purchase, setPurchase]= useState(false)
 // const contexto = useContext(CartContext)
 
 // console.log(contexto, 'contexto')
-const {cart, addItem} = useContext(CartContext)
+const {cart, addItem, getItemQty} = useContext(CartContext)
 
 console.log(cart, 'contexto')
   const onAdd = (cantidad)=> {
@@ -19,6 +19,7 @@ console.log(cart, 'contexto')
   console.log('cantidad:', cantidad)
   }
 
+  const stockActualizado = detail.stock - getItemQty(detail.id)
   return (
     <div
     style={{
@@ -32,7 +33,7 @@ console.log(cart, 'contexto')
         <img src={detail.img} alt={detail.name}/>
         <p>{detail.description}</p>
         <p>${detail.price},00</p>
-        <p>stock: {detail.stock} unidades disponibles</p>
+        <p>stock: {stockActualizado} unidades disponibles</p>
         
        {
         purchase 
@@ -40,7 +41,7 @@ console.log(cart, 'contexto')
         <Link className='btn btn-dark' to='/'>Seguir Comprando</Link>
         <Link className='btn btn-dark' to='/cart'>Ir al Carrito</Link>
         </div> 
-        : <ItemCount stock={detail.stock} initial={1} onAdd={onAdd}/>
+        : <ItemCount stock={stockActualizado} initial={1} onAdd={onAdd}/>
        }
       </div>
   )

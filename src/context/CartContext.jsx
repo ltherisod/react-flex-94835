@@ -1,5 +1,5 @@
 //1. IMPORT CREATE CONTEXT
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createContext } from "react";
 
 //2. CREACION DEL CONTEXTO
@@ -7,8 +7,18 @@ export const CartContext = createContext();
 
 //3. CREAMOS NUESTRO CUSTOM PROVIDER
 
+//local storage
+const cartLS = JSON.parse(localStorage.getItem('carrito')) || []
+
 export const CartProvider = ({children})=> {
-    const [cart, setCart]= useState([])
+    const [cart, setCart]= useState(cartLS)
+
+
+    //LocalStorage
+
+    useEffect(()=>{
+        localStorage.setItem('carrito', JSON.stringify(cart))
+    },[cart])
 
 //todas las funciones
 
@@ -70,8 +80,22 @@ export const CartProvider = ({children})=> {
     }
 
 
+    //OPCIONAL
+
+    const getItemQty = (id)=> {
+        const prodInCart = cart.find((prod)=> prod.id === id)
+
+        if(prodInCart){
+            return prodInCart.quantity
+        }else{
+            return 0
+        }
+
+    }
+
+
     return(
-        <CartContext.Provider value={{cart, addItem, clear, removeItem, total, totalConImp, cartQty}}>
+        <CartContext.Provider value={{cart, addItem, clear, removeItem, total, totalConImp, cartQty, getItemQty}}>
             {children}
         </CartContext.Provider>
     )

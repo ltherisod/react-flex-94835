@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { CartProvider } from './context/CartContext';
 import CartContainer from './components/CartContainer';
 import Checkout from './components/Checkout';
+import CheckoutRHF from './components/CheckoutRHF';
 function App() {
 
 console.log('soyApp')
@@ -22,7 +23,7 @@ console.log('soyApp')
         <Route path='/category/:type' element={  <ItemListContainer greeting="Categoría: "/>}/>
         <Route path='/item/:id' element={ <ItemDetailContainer /> }/>
         <Route path='/cart' element={ <CartContainer /> }/>
-        <Route path='/checkout' element={<Checkout/>}/>
+        <Route path='/checkout' element={<CheckoutRHF/>}/>
         <Route path='*' element={<Error/>}/>
     </Routes>
     </CartProvider>
