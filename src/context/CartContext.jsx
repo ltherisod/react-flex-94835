@@ -53,10 +53,25 @@ export const CartProvider = ({children})=> {
     return cart.some((prod)=> prod.id === id)
   }
 
+ //total a pagar 
+
+    const total = ()=> {
+        return cart.reduce((acc, prod)=> acc += prod.quantity * prod.price, 0)
+    }
+
+     const totalConImp = ()=> {
+        return cart.reduce((acc, prod)=> acc += prod.quantity * prod.price, 1.5)
+    }
+
+    //la cantidad total de items en carrito
+
+    const cartQty = ()=> {
+        return cart.reduce((acc, prod)=> acc += prod.quantity, 0)
+    }
 
 
     return(
-        <CartContext.Provider value={{cart, addItem, clear, removeItem}}>
+        <CartContext.Provider value={{cart, addItem, clear, removeItem, total, totalConImp, cartQty}}>
             {children}
         </CartContext.Provider>
     )

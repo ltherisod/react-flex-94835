@@ -4,7 +4,7 @@ import Badge from 'react-bootstrap/Badge';
 import { CartContext } from '../context/CartContext';
 
 const CartWidgetRI = () => {
-  const {cart}= useContext(CartContext)
+  const {cart, cartQty}= useContext(CartContext)
   console.log(cart)
 
 
@@ -13,9 +13,9 @@ const CartWidgetRI = () => {
   return (
     <div>
         <BsCart4 fontSize={'1.4rem'} color='black'/>
-        <Badge bg="danger">
-    5
-      </Badge>
+       {cart.length > 0 && <Badge bg="danger">
+   {cartQty()}
+      </Badge>}
     </div>
   )
 }

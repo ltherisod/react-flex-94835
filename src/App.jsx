@@ -9,6 +9,7 @@ import { useState } from 'react';
 //4. IMPORT EL PROVEEDOR, ARA DAR ACCESO AL CONTEXT
 import { CartProvider } from './context/CartContext';
 import CartContainer from './components/CartContainer';
+import Checkout from './components/Checkout';
 function App() {
 
 console.log('soyApp')
@@ -21,6 +22,7 @@ console.log('soyApp')
         <Route path='/category/:type' element={  <ItemListContainer greeting="Categoría: "/>}/>
         <Route path='/item/:id' element={ <ItemDetailContainer /> }/>
         <Route path='/cart' element={ <CartContainer /> }/>
+        <Route path='/checkout' element={<Checkout/>}/>
         <Route path='*' element={<Error/>}/>
     </Routes>
     </CartProvider>
